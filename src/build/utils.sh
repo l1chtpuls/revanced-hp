@@ -32,6 +32,16 @@ yellow_log() {
 
 #################################################
 
+# Authenticated GitHub API GET helper to avoid unauthenticated rate limits.
+gh_api_get() {
+  local token=${GITHUB_TOKEN:-${GH_TOKEN:-}}
+  local -a auth_header=()
+  if [[ -n "$token" ]]; then
+    auth_header=(-H "Authorization: token $token")
+  fi
+  curl -fsSL --retry 3 --retry-delay 2 --max-time 60 "${auth_header[@]}" "$1"
+}
+
 # Shared patch release selection for the separate Stable/Beta build entry points.
 source ./src/etc/patch-release.sh
 patch_suffix=""
@@ -156,7 +166,7 @@ dl_gh() {
   fi
 
   if [[ "$tag" == "prerelease" ]]; then
-    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases") || {
+    release_json=$(gh_api_get "https://api.github.com/repos/$owner/$repo/releases") || {
       red_log "[-] Cannot retrieve releases for $owner/$repo"
       exit 1
     }
@@ -166,7 +176,7 @@ dl_gh() {
     }
   else
     [[ "$tag" == "latest" ]] && endpoint="latest" || endpoint="tags/$tag"
-    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases/$endpoint") || {
+    release_json=$(gh_api_get "https://api.github.com/repos/$owner/$repo/releases/$endpoint") || {
       red_log "[-] Cannot retrieve $owner/$repo release $tag"
       exit 1
     }
@@ -1036,7 +1046,7 @@ telegram_dl() {
 	if [[ ! -f "./tdl" ]]; then
 		green_log "[+] Downloading tdl from iyear"
 		local tdl_url
-		tdl_url=$(wget -qO- "https://api.github.com/repos/iyear/tdl/releases/latest" \
+		tdl_url=$(gh_api_get "https://api.github.com/repos/iyear/tdl/releases/latest" \
 			| jq -r '.assets[] | select(.name | test("Linux_64bit\\.tar\\.gz$")) | .browser_download_url')
 		wget -q -O ./tdl.tar.gz "$tdl_url"
 		if [[ ! -f "./tdl.tar.gz" ]]; then
