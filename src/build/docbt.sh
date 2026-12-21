@@ -3,10 +3,9 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_gh "patched-up" "docbt" "latest"
+morphe_requirements "docbt/patched-up"
 #################################################
 # Patch Google News Arm64-v8a
 get_patches_key "google-news-docbt"
-get_apk "com.google.android.apps.magazines" "googlenews" "apk"
+get_apk "com.google.android.apps.magazines" "googlenews" "apk" || exit 1
 patch "googlenews" "docbt"
