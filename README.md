@@ -2379,4 +2379,11 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 
 </details>
 
+<details>
+  <summary>FiorenMas</summary>
+
+[Revanced-And-Revanced-Extended-Non-Root](https://github.com/FiorenMas/Revanced-And-Revanced-Extended-Non-Root) (original repository) - [GPL-3.0](https://github.com/FiorenMas/Revanced-And-Revanced-Extended-Non-Root/blob/main/LICENSE)
+
+</details>
+
 </details>

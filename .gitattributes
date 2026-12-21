@@ -1,0 +1,8 @@
+# Enforce LF line endings for scripts, workflows, and config files
+# so Windows edits never break Linux GitHub Actions runners.
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.md text eol=lf
