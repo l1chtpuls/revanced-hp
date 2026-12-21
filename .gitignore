@@ -3,3 +3,5 @@
 *.apkm
 *.xapk
 *.log
+__pycache__/
+*.pyc
