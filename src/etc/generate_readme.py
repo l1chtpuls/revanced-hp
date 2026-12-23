@@ -409,7 +409,7 @@ def generate_readme(readme, repository):
 
 def main():
     parser = argparse.ArgumentParser(description='Refresh the README app catalog and Obtainium badges.')
-    parser.add_argument('--repository', default='shylenien/revanced-hp')
+    parser.add_argument('--repository', default='l1chtpuls/revanced-hp')
     parser.add_argument('--input', type=Path, default=ROOT / 'README.md')
     destination = parser.add_mutually_exclusive_group()
     destination.add_argument('--output', type=Path)
